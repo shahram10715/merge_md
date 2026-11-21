@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merge Markdown Files</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Merge all MD files in your browser</h1>
+        </header>
+
+        <main>
+            <section class="merge-section">
+                <p class="description">
+                    Select two or more Markdown files below, then press <strong>Merge</strong>.
+                    They will be concatenated (in alphabetical order by filename) and downloaded as
+                    <code>merged.md</code>. Nothing is uploaded — everything happens locally in your browser.
+                </p>
+
+                <div class="button-row">
+                    <button id="pickBtn" class="btn btn-primary">Select Markdown Files</button>
+                    <button id="mergeBtn" class="btn btn-success" disabled>Merge</button>
+                </div>
+
+                <!-- Hidden file input; accept controls the filters in the picker -->
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".md,.markdown,text/markdown,text/plain,*/*"
+                    multiple
+                    hidden
+                >
+
+                <div id="status" class="status" aria-live="polite"></div>
+
+                <div id="fileList" class="file-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
